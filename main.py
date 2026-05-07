@@ -1,5 +1,19 @@
 from Banco import Cliente, ContaCorrente, ContaPoupanca
 
+banco_dados_clientes = []
+
+def cadastrar_cliente():
+    print("\n--- Cadastro de Novos Clientes ---")
+    nome = input("Digite seu nome completo: ")
+    cpf = input("Digite seu CPF(somente numeros: )")
+    senha = input("Digite uma nova senha: ")
+
+    novo_cliente = Cliente(nome, cpf, senha)
+
+    banco_dados_clientes.append(novo_cliente)
+
+    print(f"Cliente {nome} cadastrado com sucesso!")
+
 def menu():
     print("\n" + "="*30)
     print("      CAIXA ELETRÔNICO")
@@ -13,18 +27,17 @@ def menu():
     return input("Escolha uma opção: ")
 
 def main():
-    # Criando Cliente e Conta fictícios
-    cliente = Cliente("João Silva", "123.456.789-00")
-    
-    print("Bem-vindo ao Sistema Bancário!")
+
+    cliente_atual = cadastrar_cliente()
+    print(f"Bem-vindo ao Sistema Bancário Sr(a). {cliente_atual.nome}!")
     tipo_conta = input("Deseja abrir uma (C)onta Corrente ou (P)oupança? ").upper()
     
     if tipo_conta == 'C':
-        conta = ContaCorrente("001", cliente, 100)
-        print(f"Conta Corrente aberta para {cliente.nome}.")
+        conta = ContaCorrente("001", cliente_atual, 100)
+        print(f"Conta Corrente aberta para {cliente_atual.nome}.")
     else:
-        conta = ContaPoupanca("002", cliente, 100)
-        print(f"Conta Poupança aberta para {cliente.nome}.")
+        conta = ContaPoupanca("002", cliente_atual, 100)
+        print(f"Conta Poupança aberta para {cliente_atual.nome}.")
 
     while True:
         opcao = menu()
