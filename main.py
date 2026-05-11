@@ -29,6 +29,11 @@ def menu():
 def main():
 
     cliente_atual = cadastrar_cliente()
+
+    if not cliente_atual:
+        print("Erro no cadastro. Encerrando.")
+        return
+    
     print(f"Bem-vindo ao Sistema Bancário Sr(a). {cliente_atual.nome}!")
     tipo_conta = input("Deseja abrir uma (C)onta Corrente ou (P)oupança? ").upper()
     

@@ -16,13 +16,12 @@ Herda de Conta. Possui um método novo e exclusivo chamado render_juros().
 '''
 
 class Cliente:
-    def __init__(self, nome, cpf, senha):
+    def __init__(self, nome: str, cpf: str):
         self.nome = nome
         self.cpf = cpf
-        self.senha = senha
 
 class Conta:
-    def __init__(self, numero, cliente, saldo_inicial=0):
+    def __init__(self, numero: str, cliente: Cliente, saldo_inicial: float = 0.0):
         self.numero = numero
         self.cliente = cliente
         self.__saldo = saldo_inicial
